@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NADIRA</title>
+<style>
+@font-face{font-family:J;src:url(plus-jakarta-sans-latin-400-normal.woff2)}@font-face{font-family:J;font-weight:700;src:url(plus-jakarta-sans-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;font-family:J,sans-serif;background:#faf5ff;color:#2e1065;padding-bottom:96px;font-size:16px;line-height:1.5}
+header,#splash{background:linear-gradient(135deg,#5b21b6,#a21caf 60%,#e11d48);color:#fff;text-align:center}header{padding:20px 14px;border-radius:0 0 28px 28px}header img{width:100px}h1,h2{margin:4px 0}
+header.sub{display:flex;align-items:center;gap:10px;padding:10px;text-align:left}header.sub button{background:#fff3;margin:0}header.sub h2{font-size:18px}
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}#splash img{width:180px}
+main{padding:14px}.c{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px #6d28d918}
+.tip{background:#fff7ed;border-left:6px solid #f97316;border-radius:12px;padding:10px 12px;margin-bottom:12px;color:#7c2d12;font-size:14px}
+label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:13px;margin:4px 0 12px;border:2px solid #e9d5ff;border-radius:14px;font:inherit;background:#fff}
+button{border:0;border-radius:14px;min-height:46px;padding:10px 16px;background:#6d28d9;color:#fff;font:700 15px J,sans-serif;margin:4px}button.x{background:#fff;color:#be123c;border:2px solid #fecdd3}
+button.step{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:14px;background:#fff;color:#2e1065;text-align:left;box-shadow:0 4px 14px #6d28d91f}
+.step b{font-size:28px}.step small{display:block;font-weight:400;color:#6b7280}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g button{margin:0;background:#ede9fe;color:#4c1d95;padding:16px}
+label.k{display:inline-block;padding:9px 13px;border:2px solid #e9d5ff;border-radius:24px;margin:3px}label.k input{width:auto;margin:0 6px 0 0}
+img.f{width:31%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:1%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 16px #6d28d930}nav button{flex:1;background:none;color:#6b7280;margin:0;padding:6px 0;font-size:12px}nav button.on{color:#fff;background:#f97316}
+#load{position:fixed;inset:0;background:#042f2ecc;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;text-align:center;padding:20px}
+#load i{width:54px;height:54px;border:6px solid #fff4;border-top-color:#fbbf24;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+</style>
+<div id="splash"><img src="logo.png"><h1>NADIRA</h1><p>Narasi Anekdot Dokumentasi dan Indikator Rapor Anak</p></div>
+<div id="load"><i></i><h3>Sabar ya Bunda dokumen sedang dibuat.</h3></div>
+<div id="app"></div><nav id="nav"></nav>
+<script src="html2pdf.bundle.min.js"></script><script src="app.js"></script></html>
