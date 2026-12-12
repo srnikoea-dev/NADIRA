@@ -14,6 +14,7 @@ jobs:
           cp node_modules/jspdf/dist/jspdf.umd.min.js node_modules/exceljs/dist/exceljs.min.js www/
           cp node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-{400,700}-normal.woff2 www/
           cp assets/logo.png www/
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#5B2A86' --splashBackgroundColor '#5B2A86'
       - run: npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleDebug
