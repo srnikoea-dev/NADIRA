@@ -1,24 +1,81 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NADIRA</title>
-<style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NADIRA</title><style>
 @font-face{font-family:J;src:url(plus-jakarta-sans-latin-400-normal.woff2)}@font-face{font-family:J;font-weight:700;src:url(plus-jakarta-sans-latin-700-normal.woff2)}
-*{box-sizing:border-box}body{margin:0;font-family:J,sans-serif;background:#faf5ff;color:#2e1065;padding-bottom:96px;font-size:16px;line-height:1.5}
-header,#splash{background:linear-gradient(135deg,#5b21b6,#a21caf 60%,#e11d48);color:#fff;text-align:center}header{padding:20px 14px;border-radius:0 0 28px 28px}header img{width:100px}h1,h2{margin:4px 0}
-header.sub{display:flex;align-items:center;gap:10px;padding:10px;text-align:left}header.sub button{background:#fff3;margin:0}header.sub h2{font-size:18px}
-#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}#splash img{width:180px}
-main{padding:14px}.c{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px #6d28d918}
-.tip{background:#fff7ed;border-left:6px solid #f97316;border-radius:12px;padding:10px 12px;margin-bottom:12px;color:#7c2d12;font-size:14px}
-label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:13px;margin:4px 0 12px;border:2px solid #e9d5ff;border-radius:14px;font:inherit;background:#fff}
-button{border:0;border-radius:14px;min-height:46px;padding:10px 16px;background:#6d28d9;color:#fff;font:700 15px J,sans-serif;margin:4px}button.x{background:#fff;color:#be123c;border:2px solid #fecdd3}
-button.step{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:14px;background:#fff;color:#2e1065;text-align:left;box-shadow:0 4px 14px #6d28d91f}
-.step b{font-size:28px}.step small{display:block;font-weight:400;color:#6b7280}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g button{margin:0;background:#ede9fe;color:#4c1d95;padding:16px}
-label.k{display:inline-block;padding:9px 13px;border:2px solid #e9d5ff;border-radius:24px;margin:3px}label.k input{width:auto;margin:0 6px 0 0}
-img.f{width:31%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:1%}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:6px;border-radius:22px 22px 0 0;box-shadow:0 -4px 16px #6d28d930}nav button{flex:1;background:none;color:#6b7280;margin:0;padding:6px 0;font-size:12px}nav button.on{color:#fff;background:#f97316}
-#load{position:fixed;inset:0;background:#042f2ecc;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;text-align:center;padding:20px}
-#load i{width:54px;height:54px;border:6px solid #fff4;border-top-color:#fbbf24;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
-</style>
-<div id="splash"><img src="logo.png"><h1>NADIRA</h1><p>Narasi Anekdot Dokumentasi dan Indikator Rapor Anak</p></div>
-<div id="load"><i></i><h3>Sabar ya Bunda dokumen sedang dibuat.</h3></div>
-<div id="app"></div><nav id="nav"></nav>
-<script src="html2pdf.bundle.min.js"></script><script src="app.js"></script></html>
+*{box-sizing:border-box;font-family:J,sans-serif}body{margin:0;background:#F8F5FC;color:#251733;padding-bottom:84px}
+header{background:#5B2A86;color:#fff;padding:18px;border-radius:0 0 24px 24px}header img{width:56px;border-radius:14px;float:left;margin-right:12px}header h1,header p{margin:0}main{padding:14px}
+.c{background:#fff;border:1px solid #E6DAF3;border-radius:14px;padding:12px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:1px solid #CDB9E4;border-radius:10px;font-size:15px;background:#fff}
+button{background:#6D35A8;color:#fff;border:0;border-radius:10px;padding:10px 14px;margin:3px;font-weight:700}button.o{background:#EFE6F8;color:#5B2A86}button.on{background:#3B1560;color:#fff}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g button{margin:0;min-height:64px}.g img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #E6DAF3;padding:6px;text-align:left}.av{width:36px;height:36px;border-radius:50%;object-fit:cover}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffd;border-top:1px solid #E6DAF3}nav button{flex:1;margin:0;background:none;color:#5B2A86;font-size:11px;padding:8px 0}nav svg{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+#sp{position:fixed;inset:0;background:#5B2A86;color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}#sp img{width:160px;border-radius:32px}
+.a4{background:#fff;border:1px solid #999;min-height:127vw;padding:7%;font-size:11px;margin-bottom:12px}.a4 img{width:31%;margin:1%}
+</style></head><body><div id="sp"><img src="logo.png" alt=""><h1>NADIRA</h1><p>Narasi Anekdot Dokumentasi dan Indikator Rapor Anak</p></div><main id="m"></main><nav id="n"></nav>
+<script src="jspdf.umd.min.js"></script><script src="exceljs.min.js"></script><script>
+const $=i=>document.getElementById(i),V=i=>$(i).value,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={periods:['Semester 1 2026/2027'],period:'Semester 1 2026/2027',siswa:[],foto:[],nilai:{},note:{},nar:{},per:{},abs:{},school:{},
+asp:[['Nilai Agama dan Budi Pekerti',['Terbiasa berdoa','Bersikap santun']],['Jati Diri',['Mengenali emosi','Mandiri']],['Literasi dan STEAM',['Menyimak cerita','Mengenal angka']]].map((a,i)=>({id:'a'+i,n:a[0],ind:a[1].map((n,j)=>({id:'i'+i+j,n}))}))},D,page='home',sid='',day=new Date().toLocaleDateString('sv'),jml=3;
+const save=()=>new Promise((ok,no)=>{const t=D.transaction('s','readwrite');t.objectStore('s').put(S,'S');t.oncomplete=ok;t.onerror=()=>{alert('Gagal menyimpan');no()}});
+const K=(...a)=>[S.period,...a].join('|'),cur=()=>S.siswa.find(s=>s.id==sid)||S.siswa[0],asp=i=>S.asp.find(a=>a.id==i);
+const go=(p,id)=>{page=p;if(id)sid=id;draw();scrollTo(0,0)};
+const inp=(i,l,v,t='text')=>`<label>${l}<input id="${i}" type="${t}" value="${e(v)}"></label>`;
+const opt=(a,v)=>a.map(([k,n])=>`<option value="${e(k)}" ${k==v?'selected':''}>${e(n)}</option>`).join('');
+const pick=()=>`<select onchange="go(page,this.value)">${opt(S.siswa.map(s=>[s.id,s.nama]),cur()?.id)}</select>`;
+const img=(f,max=900)=>new Promise(ok=>{const i=new Image;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.75))};i.src=URL.createObjectURL(f)});
+const F=['nama:Nama lengkap','nis:NIS/NISN','kelas:Kelompok/Kelas','ttl:Tempat, tanggal lahir','jk:Jenis kelamin','ortu:Nama orang tua','alamat:Alamat','hp:No. HP'].map(x=>x.split(':'));
+const SC=['nama:Nama sekolah','npsn:NPSN','alamat:Alamat sekolah','kepsek:Kepala sekolah','nipk:NIP kepala sekolah','guru:Nama guru','nipg:NIP guru'].map(x=>x.split(':'));
+const photos=(id,a)=>S.foto.filter(f=>f.s.includes(id)&&(!a||f.a==a)&&f.p==S.period);
+const grid=l=>`<div class="g">${l.map(f=>`<div><img src="${f.d}" alt=""><small>${e(f.k)}</small><button class="o" onclick="delF('${f.id}')">Hapus</button></div>`).join('')||'<p>Belum ada foto.</p>'}</div>`;
+const rekap=id=>['H','S','I','A'].map(x=>x+': '+Object.entries(S.abs).filter(([k,v])=>k.startsWith(S.period+'|')&&k.endsWith('|'+id)&&v==x).length).join(', ');
+const P={
+home:()=>`<header><img src="logo.png" alt=""><h1>NADIRA</h1><p><small>Narasi Anekdot Dokumentasi dan Indikator Rapor Anak</small></p><p><small>Dikembangkan oleh Niko EA, M.Pd.</small></p></header><br><h2>Halo Bunda ${e(S.school.guru)}</h2><div class="c">Periode pembelajaran<select onchange="S.period=this.value;save();draw()">${opt(S.periods.map(x=>[x,x]),S.period)}</select>${inp('np','Periode baru','')}<button onclick="addP()">Tambah periode</button></div><div class="g">${Object.entries({siswa:'Data Siswa',profil:'Profil Siswa',aspek:'Aspek Perkembangan',galeri:'Galeri',nilai:'Penilaian',rapor:'Rapor',periodik:'Data Periodik',absen:'Absensi',backup:'Back Up',sekolah:'Data Sekolah',api:'API Key',panduan:'Panduan',donasi:'Donasi'}).map(([k,n])=>`<button class="o" onclick="go('${k}')">${n}</button>`).join('')}</div>`,
+siswa:()=>{const s=S.siswa.find(x=>x.id==P.ed)||{};return `<div class="c">${F.map(([k,l])=>inp('f_'+k,l,s[k])).join('')}<label>Foto siswa<input id="ff" type="file" accept="image/*"></label><button onclick="addS()">Simpan siswa</button></div><div class="t"><table><tr><th>Foto<th>Nama<th>Kelas<th>Aksi</tr>${S.siswa.map(s=>`<tr><td>${s.foto?`<img class="av" src="${s.foto}">`:'-'}<td>${e(s.nama)}<td>${e(s.kelas)}<td><button onclick="go('profil','${s.id}')">Profil</button><button class="o" onclick="P.ed='${s.id}';draw();scrollTo(0,0)">Edit</button><button class="o" onclick="delS('${s.id}')">Hapus</button></tr>`).join('')}</table></div>`},
+profil:s=>pick()+`<div class="c">${s.foto?`<img class="av" src="${s.foto}">`:''}${F.map(([k,l])=>`<p><b>${l}:</b> ${e(s[k])}</p>`).join('')}<p><b>Absensi:</b> ${rekap(s.id)}</p></div>${S.asp.map(a=>`<details class="c"><summary>📁 ${e(a.n)} (${photos(s.id,a.id).length})</summary>${grid(photos(s.id,a.id))}</details>`).join('')}`,
+aspek:()=>S.asp.map(a=>`<div class="c"><b>${e(a.n)}</b> <button class="o" onclick="delA('${a.id}')">Hapus</button>${a.ind.map(i=>`<p>${e(i.n)} <button class="o" onclick="delI('${a.id}','${i.id}')">×</button></p>`).join('')}<input id="x${a.id}" placeholder="Indikator baru"><button onclick="addI('${a.id}')">Tambah indikator</button></div>`).join('')+`<div class="c">${inp('na','Aspek baru','')}<button onclick="addA()">Tambah aspek</button></div>`,
+galeri:()=>`<div class="c"><label>Ambil foto<input type="file" accept="image/*" capture="environment" onchange="shot(this)"></label><label>Unggah foto<input type="file" accept="image/*" onchange="shot(this)"></label>${P.tmp?`<img src="${P.tmp}" style="width:100%"><p>Tag siswa</p>${S.siswa.map(s=>`<label style="display:block"><input type="checkbox" class="ts" value="${s.id}" style="width:auto"> ${e(s.nama)}</label>`).join('')}<select id="ta">${opt(S.asp.map(a=>[a.id,a.n]))}</select>${inp('tk','Kegiatan','')}<button onclick="addF()">Simpan foto</button>`:''}</div>${grid(S.foto.filter(f=>f.p==S.period))}`,
+nilai:s=>pick()+S.asp.map(a=>`<div class="c"><h3>${e(a.n)}</h3>${a.ind.map(i=>`<p>${e(i.n)}<br>${['BB','MB','BSH','BSB'].map(v=>`<button class="${S.nilai[K(s.id,i.id)]==v?'on':'o'}" onclick="rate(this,'${K(s.id,i.id)}','${v}')">${v}</button>`).join('')}</p>`).join('')}<textarea rows="3" placeholder="Catatan guru" oninput="S.note['${K(s.id,a.id)}']=this.value;save()">${e(S.note[K(s.id,a.id)])}</textarea></div>`).join(''),
+periodik:s=>{const d=S.per[K(s.id)]||{};return pick()+`<div class="c">${inp('tb','Tinggi badan (cm)',d.tb,'number')}${inp('bb','Berat badan (kg)',d.bb,'number')}${inp('lk','Lingkar kepala (cm)',d.lk,'number')}<button onclick="S.per[K('${s.id}')]={tb:V('tb'),bb:V('bb'),lk:V('lk')};save().then(()=>alert('Tersimpan'))">Simpan</button></div>`},
+absen:()=>`<input type="date" value="${day}" onchange="day=this.value;draw()">${S.siswa.map(s=>`<div class="c">${e(s.nama)}<br>${[['H','Hadir'],['S','Sakit'],['I','Izin'],['A','Alpa']].map(([v,n])=>`<button class="${S.abs[K(day,s.id)]==v?'on':'o'}" onclick="S.abs[K(day,'${s.id}')]='${v}';save();draw()">${n}</button>`).join('')}</div>`).join('')}`,
+rapor:s=>pick()+`<div class="c">${inp('jf','Jumlah foto di rapor',jml,'number')}<button onclick="jml=+V('jf');draw()">Terapkan</button><br><button onclick="gen([cur()],this)">Buat narasi siswa ini</button><button onclick="gen(S.siswa,this)">Buat semua siswa</button><br><button class="o" onclick="pdf([cur()])">PDF siswa ini</button><button class="o" onclick="pdf(S.siswa)">PDF semua</button><button class="o" onclick="xls([cur()])">Excel siswa ini</button><button class="o" onclick="xls(S.siswa)">Excel semua</button></div><div class="a4">${head(s).map(x=>`<div>${e(x)}</div>`).join('')}${S.asp.map(a=>`<h4>${e(a.n)}</h4><textarea rows="9" oninput="S.nar['${K(s.id,a.id)}']=this.value;save()">${e(S.nar[K(s.id,a.id)])}</textarea>`).join('')}${photos(s.id).slice(0,jml).map(f=>`<img src="${f.d}">`).join('')}${sign().map(x=>`<p>${e(x)}</p>`).join('')}</div>`,
+backup:()=>`<div class="c"><p>Simpan cadangan secara rutin. API key tidak ikut dicadangkan.</p><button onclick="out('nadira-backup.json',new Blob([JSON.stringify(S)]))">Back up data</button><label>Pulihkan<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div>`,
+sekolah:()=>`<div class="c">${SC.map(([k,l])=>inp('s_'+k,l,S.school[k])).join('')}<button onclick="SC.forEach(([k])=>S.school[k]=V('s_'+k));save().then(()=>alert('Tersimpan'))">Simpan</button></div>`,
+api:()=>`<div class="c">${inp('key','API key Gemini',localStorage.key_g,'password')}${inp('mdl','Model',localStorage.mdl||'gemini-flash-latest')}<button onclick="localStorage.key_g=V('key').trim();localStorage.mdl=V('mdl').trim();alert('Tersimpan')">Simpan</button><button class="o" onclick="open('https://aistudio.google.com/apikey','_system')">Dapatkan di Gemini</button></div>`,
+panduan:()=>`<div class="c"><ol><li>Isi Data Sekolah dan API Key.</li><li>Tambah siswa dan periksa Aspek.</li><li>Ambil foto, tag siswa dan aspek.</li><li>Isi Penilaian, catatan, Data Periodik, dan Absensi.</li><li>Di Rapor, buat narasi, periksa, lalu ekspor.</li></ol><p>Aplikasi berjalan offline. Hanya narasi AI yang perlu internet; nama, nilai, catatan, dan kegiatan anak dikirim ke Google Gemini.</p></div>`,
+donasi:()=>`<div class="c"><p>Dukung pengembangan NADIRA.</p><p>Hubungi pengembang: Niko EA, M.Pd.</p></div>`};
+const need=['profil','nilai','periodik','rapor'];
+function draw(){$('m').innerHTML=(page!='home'?`<h2>${page[0].toUpperCase()+page.slice(1)}</h2>`:'')+(need.includes(page)&&!cur()?'<p>Tambahkan siswa dulu di menu Siswa.</p>':P[page](cur()))}
+function addP(){const v=V('np').trim();if(v&&!S.periods.includes(v)){S.periods.push(v);S.period=v;save();draw()}}
+async function addS(){if(!V('f_nama').trim())return alert('Isi nama siswa');let s=S.siswa.find(x=>x.id==P.ed);if(!s)S.siswa.push(s={id:uid()});F.forEach(([k])=>s[k]=V('f_'+k));const f=$('ff').files[0];if(f)s.foto=await img(f,500);P.ed='';await save();draw()}
+function delS(id){if(confirm('Hapus siswa ini?')){S.siswa=S.siswa.filter(s=>s.id!=id);S.foto.forEach(f=>f.s=f.s.filter(x=>x!=id));save();draw()}}
+function addA(){if(V('na').trim()){S.asp.push({id:uid(),n:V('na').trim(),ind:[]});save();draw()}}
+function addI(a){const n=V('x'+a).trim();if(n){asp(a).ind.push({id:uid(),n});save();draw()}}
+function delA(a){if(confirm('Hapus aspek?')){S.asp=S.asp.filter(x=>x.id!=a);save();draw()}}
+function delI(a,i){if(confirm('Hapus indikator?')){asp(a).ind=asp(a).ind.filter(x=>x.id!=i);save();draw()}}
+async function shot(x){if(x.files[0]){P.tmp=await img(x.files[0]);draw()}}
+async function addF(){const s=[...document.querySelectorAll('.ts:checked')].map(x=>x.value);if(!s.length)return alert('Tag minimal satu siswa');S.foto.push({id:uid(),d:P.tmp,s,a:V('ta'),k:V('tk'),p:S.period});P.tmp='';await save();draw()}
+function delF(id){if(confirm('Hapus foto?')){S.foto=S.foto.filter(f=>f.id!=id);save();draw()}}
+function rate(b,k,v){S.nilai[k]=v;save();[...b.parentNode.querySelectorAll('button')].forEach(x=>x.className=x==b?'on':'o')}
+async function gen(list,b){if(!localStorage.key_g)return go('api');b.disabled=true;let n=0;try{for(const s of list){b.textContent=`Memproses ${++n}/${list.length}`;
+const data=S.asp.map(a=>({id:a.id,aspek:a.n,nilai:a.ind.map(i=>[i.n,S.nilai[K(s.id,i.id)]]).filter(x=>x[1]),catatan:S.note[K(s.id,a.id)]||'',kegiatan:photos(s.id,a.id).map(f=>f.k)})).filter(a=>a.nilai.length||a.catatan);if(!data.length)continue;
+const q=`Tulis narasi rapor PAUD dalam bahasa Indonesia untuk setiap aspek. Tiap aspek satu paragraf 100-150 kata, komunikatif dan positif, menyebut "Ananda ${s.nama}", diawali kemajuan anak, lalu hal yang perlu distimulasi dengan lembut. Gunakan hanya fakta pada data. BB=belum berkembang, MB=mulai berkembang, BSH=berkembang sesuai harapan, BSB=berkembang sangat baik; jangan tulis kode itu. Jawab JSON {"id aspek":"paragraf"}. Data: ${JSON.stringify(data)}`;
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${localStorage.mdl||'gemini-flash-latest'}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':localStorage.key_g},body:JSON.stringify({contents:[{parts:[{text:q}]}],generationConfig:{responseMimeType:'application/json'}})});
+const j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);
+Object.entries(JSON.parse(j.candidates[0].content.parts.map(p=>p.text||'').join(''))).forEach(([a,t])=>S.nar[K(s.id,a)]=t);await save()}}catch(x){alert('Gagal membuat narasi: '+x.message)}draw()}
+const head=s=>{const d=S.per[K(s.id)]||{};return['LAPORAN PERKEMBANGAN ANAK',S.school.nama||'',S.school.alamat||'','Nama: '+s.nama+'   NIS: '+(s.nis||'-'),'Kelompok: '+(s.kelas||'-')+'   Periode: '+S.period,`Tinggi: ${d.tb||'-'} cm   Berat: ${d.bb||'-'} kg   Lingkar kepala: ${d.lk||'-'} cm`,'Kehadiran: '+rekap(s.id)]};
+const sign=()=>[`Kepala Sekolah: ${S.school.kepsek||''}  NIP ${S.school.nipk||'-'}`,`Guru: ${S.school.guru||''}  NIP ${S.school.nipg||'-'}`];
+async function out(name,blob){const C=window.Capacitor;if(C?.isNativePlatform()){const data=await new Promise(ok=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});const{uri}=await C.Plugins.Filesystem.writeFile({path:name,data,directory:'CACHE'});await C.Plugins.Share.share({files:[uri]}).catch(()=>{})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}}
+const fname=l=>'Rapor_'+(l.length>1?'Semua':l[0].nama.replace(/\W+/g,'_'));
+async function pdf(list){if(!list.length)return;const d=new jspdf.jsPDF({format:'a4'});let y;
+const room=h=>{if(y+h>282){d.addPage();y=18}},text=(t,size=11)=>{d.setFontSize(size);d.splitTextToSize(t,180).forEach(l=>{room(6);d.text(l,15,y);y+=size*.5})};
+list.forEach((s,i)=>{if(i)d.addPage();y=18;head(s).forEach((t,j)=>text(t,j?11:15));S.asp.forEach(a=>{y+=4;room(20);text(a.n,13);text(S.nar[K(s.id,a.id)]||'-')});let x=15;y+=4;photos(s.id).slice(0,jml).forEach(f=>{const p=d.getImageProperties(f.d),k=Math.min(56/p.width,56/p.height);if(x==15)room(60);d.addImage(f.d,'JPEG',x,y,p.width*k,p.height*k);x+=62;if(x>150){x=15;y+=60}});if(x>15)y+=60;room(40);y+=6;sign().forEach(t=>{text(t);y+=14})});
+await out(fname(list)+'.pdf',d.output('blob'))}
+async function xls(list){if(!list.length)return;const w=new ExcelJS.Workbook,t=w.addWorksheet('Rapor');
+t.columns=[{header:'Nama',width:22},{header:'Aspek',width:26},{header:'Penilaian',width:32},{header:'Deskripsi',width:70},...Array.from({length:jml},(_,i)=>({header:'Foto '+(i+1),width:18}))];
+for(const s of list){const first=t.rowCount;S.asp.forEach(a=>{t.addRow([s.nama,a.n,a.ind.map(i=>i.n+': '+(S.nilai[K(s.id,i.id)]||'-')).join('\n'),S.nar[K(s.id,a.id)]||'']).alignment={wrapText:true,vertical:'top'}});
+if(!S.asp.length)continue;t.getRow(first+1).height=130;photos(s.id).slice(0,jml).forEach((f,i)=>t.addImage(w.addImage({base64:f.d,extension:'jpeg'}),{tl:{col:4+i,row:first},ext:{width:120,height:120}}))}
+await out(fname(list)+'.xlsx',new Blob([await w.xlsx.writeBuffer()]))}
+async function restore(f){try{const d=JSON.parse(await f.text());if(!d.siswa||!d.asp)throw 0;if(confirm('Ganti semua data dengan cadangan?')){S=d;await save();go('home')}}catch{alert('File cadangan tidak valid')}}
+$('n').innerHTML=[['home','Beranda','M3 11l9-8 9 8v10H3z'],['siswa','Siswa','M12 4a4 4 0 110 8 4 4 0 010-8zM4 21c0-8 16-8 16 0'],['galeri','Galeri','M3 7h4l2-3h6l2 3h4v13H3zM12 10a3 3 0 100 6 3 3 0 000-6'],['nilai','Nilai','M4 12l5 5L20 6'],['rapor','Rapor','M6 3h9l4 4v14H6zM9 12h7M9 16h7']].map(([p,n,d])=>`<button onclick="go('${p}')"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+const rq=indexedDB.open('nadira',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('s');rq.onsuccess=()=>{D=rq.result;const g=D.transaction('s').objectStore('s').get('S');g.onsuccess=()=>{S=g.result||S;draw();setTimeout(()=>$('sp').remove(),1800)}};
+</script></body></html>
