@@ -11,9 +11,11 @@ jobs:
         with: {distribution: temurin, java-version: 21}
       - run: npm install
       - run: |
-          cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/
+          cp node_modules/jspdf/dist/jspdf.umd.min.js node_modules/exceljs/dist/exceljs.min.js www/
           cp node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-{400,700}-normal.woff2 www/
-      - run: npx cap add android && npx capacitor-assets generate --android && npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp assets/logo.png www/
+      - run: npx cap add android
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#5B2A86' --splashBackgroundColor '#5B2A86'
+      - run: npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: NADIRA-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}
