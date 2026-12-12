@@ -1,3 +1,0 @@
-{"name":"nadira","version":"1.0.0","private":true,
-"dependencies":{"@capacitor/android":"^7","@capacitor/core":"^7","@capacitor/filesystem":"^7","@capacitor/share":"^7","jspdf":"2.5.2","exceljs":"4.4.0","@fontsource/plus-jakarta-sans":"^5"},
-"devDependencies":{"@capacitor/cli":"^7","@capacitor/assets":"^3"}}
